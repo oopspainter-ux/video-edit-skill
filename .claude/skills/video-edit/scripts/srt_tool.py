@@ -69,9 +69,9 @@ def check(blocks, max_chars, max_lines):
         dur = b["end"] - b["start"]
         if dur <= 0:
             issues.append(f"{tag}: 끝 시각이 시작보다 빠르거나 같음")
-        elif dur < MIN_DUR:
+        elif dur < MIN_DUR - 1e-6:
             issues.append(f"{tag}: 너무 짧음 ({dur:.2f}초 < {MIN_DUR}초)")
-        elif dur > MAX_DUR:
+        elif dur > MAX_DUR + 1e-6:
             issues.append(f"{tag}: 너무 김 ({dur:.2f}초 > {MAX_DUR}초)")
         if i > 1 and b["start"] < blocks[i - 2]["end"]:
             issues.append(f"{tag}: 앞 블록과 시간이 겹침")
